@@ -42,11 +42,11 @@
         <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
         <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
         <PackageReference Include="Soenneker.Blob.Client" Version="11.0.2312" />
-        <PackageReference Include="Soenneker.Utils.Path" Version="11.0.1299" />
+        <PackageReference Include="Soenneker.Utils.Path" Version="11.0.1301" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Soenneker.Utils.File" Version="11.0.2382" />
+    <PackageReference Include="Soenneker.Utils.File" Version="11.0.2384" />
   </ItemGroup>
 </Project>
