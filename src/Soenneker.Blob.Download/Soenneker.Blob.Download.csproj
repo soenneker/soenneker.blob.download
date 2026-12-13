@@ -41,12 +41,12 @@
         <None Include="..\..\README.md" Pack="true" PackagePath="\" />
         <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
         <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
-        <PackageReference Include="Soenneker.Blob.Client" Version="11.0.2315" />
-        <PackageReference Include="Soenneker.Utils.Path" Version="11.0.1301" />
+        <PackageReference Include="Soenneker.Blob.Client" Version="11.0.2317" />
+        <PackageReference Include="Soenneker.Utils.Path" Version="11.0.1302" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Soenneker.Utils.File" Version="11.0.2389" />
+    <PackageReference Include="Soenneker.Utils.File" Version="11.0.2390" />
   </ItemGroup>
 </Project>
