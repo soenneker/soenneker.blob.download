@@ -106,7 +106,8 @@ public sealed class BlobDownloadUtil : IBlobDownloadUtil
     {
         BlobClient blobClient = await _blobClientUtil.Get(container, relativeUrl, publicAccessType, cancellationToken).NoSync();
 
-        _logger.LogDebug("Beginning download of blob {blob}", blobClient.Uri.GetLeftPart(UriPartial.Path));
+        if (_logger.IsEnabled(LogLevel.Debug))
+            _logger.LogDebug("Beginning download of blob {blob}", blobClient.Uri.GetLeftPart(UriPartial.Path));
 
         return blobClient;
     }
