@@ -19,6 +19,18 @@ namespace Soenneker.Blob.Download;
 /// <inheritdoc cref="IBlobDownloadUtil"/>
 public sealed class BlobDownloadUtil : IBlobDownloadUtil
 {
+    private static readonly Action<ILogger, string, Exception?> _logCleanupFailed =
+        LoggerMessage.Define<string>(LogLevel.Warning, default, "Could not remove incomplete blob download at {location}", new LogDefineOptions { SkipEnabledCheck = true });
+
+    private static readonly Action<ILogger, string, string, Exception?> _logDownloadedFile =
+        LoggerMessage.Define<string, string>(LogLevel.Debug, default, "Finished download from {relativeUrl}, stored at {location}", new LogDefineOptions { SkipEnabledCheck = true });
+
+    private static readonly Action<ILogger, string, Exception?> _logDownloadedStream =
+        LoggerMessage.Define<string>(LogLevel.Debug, default, "Finished download from {relativeUrl} into MemoryStream", new LogDefineOptions { SkipEnabledCheck = true });
+
+    private static readonly Action<ILogger, string, Exception?> _logDownloading =
+        LoggerMessage.Define<string>(LogLevel.Debug, default, "Beginning download of blob {blob}", new LogDefineOptions { SkipEnabledCheck = true });
+
     private readonly ILogger<BlobDownloadUtil> _logger;
     private readonly IBlobClientUtil _blobClientUtil;
     private readonly IMemoryStreamUtil _memoryStreamUtil;
@@ -55,14 +67,15 @@ public sealed class BlobDownloadUtil : IBlobDownloadUtil
             }
             catch (Exception exception)
             {
-                _logger.LogWarning(exception, "Could not remove incomplete blob download at {location}", downloadPath);
+                if (_logger.IsEnabled(LogLevel.Warning))
+                    _logCleanupFailed(_logger, downloadPath, exception);
             }
 
             throw;
         }
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Finished download from {relativeUrl}, stored at {location}", relativeUrl, downloadPath);
+            _logDownloadedFile(_logger, relativeUrl, downloadPath, null);
 
         return new FileInfo(downloadPath);
     }
@@ -86,7 +99,7 @@ public sealed class BlobDownloadUtil : IBlobDownloadUtil
         }
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Finished download from {relativeUrl} into MemoryStream", relativeUrl);
+            _logDownloadedStream(_logger, relativeUrl, null);
 
         memoryStream.ToStart();
 
@@ -107,7 +120,7 @@ public sealed class BlobDownloadUtil : IBlobDownloadUtil
         BlobClient blobClient = await _blobClientUtil.Get(container, relativeUrl, publicAccessType, cancellationToken).NoSync();
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Beginning download of blob {blob}", blobClient.Uri.GetLeftPart(UriPartial.Path));
+            _logDownloading(_logger, blobClient.Uri.GetLeftPart(UriPartial.Path), null);
 
         return blobClient;
     }
